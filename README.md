@@ -37,3 +37,8 @@ Node 20+ . No dependencies.
 See `DATA-NOTICE.md` for data licences and credits, and `PLAN.md` for design notes. Code: MIT.
 
 - v1.6 fields: `region`, `regions`, `countries` (ISO), `scope`, `lang`, `languageTier`, per-source `outletCountry` (`unknown` when the domain is not on GDELT's list; never guessed) and a shard-level `diversity` block. Times are UTC. Translation files and extra languages are off unless `TRANSLATION_FILES=1` / `LANG_L2` are set.
+
+## The Snippets web app (v2, local: not deployed yet)
+`web/` is the reader: a dependency-free canvas map (Mercator, rectangular) in the Snippets theme with drill-down world > continent > country > state > city, story cards, and a dialog that lists every source of a story with links to the originals. No summaries are generated or shown.
+`node build-app.mjs --site _site` runs after `ingest.mjs` in the workflow. It writes `app/pulse-*.json` (first paint, about 20 KB gzipped), `app/c/<ISO>.json` (a country), `app/p/<key>.json` (states, cities, continents), `app/s/<xx>.json` (every source of every story the app can show, from `_full.json`, which `ingest.mjs` hands over and build-app removes) and `app/search.json`, then copies `web/` and the map data (`geo/`) into the site.
+Flagged (needs-review) stories keep the legal treatment: publisher headline unchanged, "Reported by X. Allegation, not established.", no tone, never used as a map tooltip headline. `node test-app.mjs` covers this.

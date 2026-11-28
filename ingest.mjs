@@ -14,7 +14,7 @@ import { loadPlaces } from "./lib/places.mjs";
 import { loadOutlets } from "./lib/outlets.mjs";
 import { loadGeo, REGION_IDS, MULTI, REGION_NAMES } from "./lib/geo.mjs";
 import { diversityReport } from "./vendor/diversity.js";
-import { enrich, storiesFromArticles, mergeStories, rankShards, apiStory, localOf, domainWeights, applyWeights, PERIODS } from "./lib/build.mjs";
+import { enrich, storiesFromArticles, mergeStories, rankShards, apiStory, localOf, outletIso, domainWeights, applyWeights, PERIODS } from "./lib/build.mjs";
 import { TOPIC_LABEL } from "./lib/topics.mjs";
 import { POLICY } from "./lib/policy.mjs";
 import { compileBlocklist, articleBlocked, matchesBlocklist } from "./vendor/blocklist-core.js";
@@ -78,7 +78,7 @@ function freezeDays(latest) {
   return made;
 }
 const keepStory = (s) => s.n >= 3 || (s.n >= 2 && s.pl.some((k) => /^[st]-/.test(k)));   // day rollup keeps multi-outlet stories only (curated = multi-outlet); ~29% of a day
-function dayStories(ss) { const arts = ss.flatMap((s) => readGz(bFile(s))); return storiesFromArticles(arts, ctx).filter(keepStory); }
+function dayStories(ss) { const arts = ss.flatMap((s) => readGz(bFile(s))); return storiesFromArticles(arts, ctx).filter(keepStory).map(({ _m, ...s }) => s); }   // _m (all member articles) is for the app feed only: never written to state
 /* Legal retention: crime/court/named-person stories are removed from the stored day roll-ups (not just hidden) once older than FLAGGED_MAX_DAYS */
 function scrubFlagged(latest) {
   for (const f of fs.readdirSync(path.join(STATE, "days"))) {
@@ -126,7 +126,7 @@ function buildAll() {
   const sets = { live: winStories, "24h": winStories, "7d": merged, "30d": merged };
   fs.rmSync(OUT, { recursive: true, force: true });
   const rep = { ...rep0, builtAt: new Date().toISOString(), generatedAt: new Date(now).toISOString(), batch: latest, articles72h: [...perBatch.values()].reduce((n, a) => n + a.length, 0), stories72h: winStories.length, storiesMerged: merged.length, dayRollups: dayLists.length, ms: t, shards: {}, bytes: {}, gz: {} };
-  const placesIdx = {};
+  const placesIdx = {}, FULL = new Map();
   for (const period of Object.keys(PERIODS)) {
     const ranked = rankShards(sets[period], ctx, period, now, { topN: period === "live" ? 40 : 30 });
     let files = 0, bytes = 0, gz = 0, maxB = 0; const byType = {};
@@ -143,9 +143,10 @@ function buildAll() {
       byType[info.type] = (byType[info.type] || 0) + 1;
       placesIdx[key] ||= {}; placesIdx[key][tag] = (placesIdx[key][tag] || 0) | (1 << Object.keys(PERIODS).indexOf(period));   // bit i = this shard exists for period i (live,24h,7d,30d)
     }
+    if (period === "24h" || period === "live") for (const [kk, list] of ranked) if (kk.endsWith("|all")) for (const s of list) if (s._m && !FULL.has(s.id)) FULL.set(s.id, s._m.slice().sort((a, b) => b.ts - a.ts).slice(0, 40).map((x) => [x.d, x.u, x.t, x.ts, outletIso(x.oc, ctx)]));   // every source (<= 40) of every story the app can show
     rep.shards[period] = { files, byType, maxBytes: maxB }; rep.bytes[period] = bytes; rep.gz[period] = gz;
   }
-  tick("rank+write");
+  fs.writeFileSync(path.join(OUT, "_full.json"), JSON.stringify(Object.fromEntries(FULL))); tick("rank+write");   // handed to build-app.mjs, then removed (not published as-is)
   fs.writeFileSync(path.join(OUT, "places.json"), JSON.stringify({ schema: "snippets.index.places.v2", periods: Object.keys(PERIODS), generatedAt: rep.generatedAt, builtAt: rep.builtAt, attribution: POLICY.ATTRIBUTION, batch: latest, k: placesIdx, regions: [...REGION_IDS, MULTI].map((r) => ({ id: r, key: "rg-" + r, name: REGION_NAMES[r] })), scope: "global" }));
   rep.placesCovered = { keys: Object.keys(placesIdx).length, byType: Object.keys(placesIdx).reduce((m, k) => { const ty = describe(k).type; m[ty] = (m[ty] || 0) + 1; return m; }, {}) };
   rep.ms = t; fs.writeFileSync(path.join(OUT, "_report.json"), JSON.stringify(rep, null, 1));

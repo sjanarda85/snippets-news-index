@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Snippets: the world, in a snip</title>
+<meta name="description" content="Live news for any place on Earth. Zoom from a continent to a country, a state and a town, and read the stories there, grouped from every outlet with links to the originals.">
+<meta name="theme-color" content="#0b111c">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="app/pulse-24h.json" as="fetch" crossorigin>
+<link rel="stylesheet" href="app.css">
+<script>try{var t=localStorage.getItem("snippets-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#explore">Skip to the news map</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#top" aria-label="Snippets home"><svg class="sn-mark" viewBox="96 96 340 330" aria-hidden="true" focusable="false"><path fill="#FF5A47" fill-rule="evenodd" d="M148 136H296L400 240V324A36 36 0 0 1 364 360H214L160 408C154 413 146 409 147 401L152 360H148A36 36 0 0 1 112 324V172A36 36 0 0 1 148 136ZM171 184H253A15 15 0 0 1 268 199V199A15 15 0 0 1 253 214H171A15 15 0 0 1 156 199V199A15 15 0 0 1 171 184ZM166 238H342A10 10 0 0 1 352 248V248A10 10 0 0 1 342 258H166A10 10 0 0 1 156 248V248A10 10 0 0 1 166 238ZM166 280H296A10 10 0 0 1 306 290V290A10 10 0 0 1 296 300H166A10 10 0 0 1 156 290V290A10 10 0 0 1 166 280Z"/><path fill="#FFB938" d="M322 110H386A36 36 0 0 1 422 146V210Z"/></svg><svg class="sn-word" viewBox="0 0 446 112" aria-hidden="true" focusable="false"><g transform="translate(2 92)"><path fill="currentColor" d="M27.6 1.7Q16.4 1.7 10.05 -3.05Q3.7 -7.8 3.4 -16.2H15.9Q16.2 -13.4 19 -11.1Q21.8 -8.8 27.8 -8.8Q32.8 -8.8 35.75 -10.6Q38.7 -12.4 38.7 -15.5Q38.7 -18.2 36.45 -19.8Q34.2 -21.4 28.8 -21.9L24 -22.4Q14.9 -23.4 10 -27.6Q5.1 -31.8 5.1 -38.8Q5.1 -44.4 7.9 -48.2Q10.7 -52 15.65 -53.95Q20.6 -55.9 27 -55.9Q37 -55.9 43.2 -51.5Q49.4 -47.1 49.7 -38.6H37.2Q37 -41.4 34.4 -43.4Q31.8 -45.4 26.9 -45.4Q22.5 -45.4 20.1 -43.7Q17.7 -42 17.7 -39.3Q17.7 -36.7 19.65 -35.3Q21.6 -33.9 26 -33.4L30.8 -32.9Q40.4 -31.9 45.85 -27.6Q51.3 -23.3 51.3 -16Q51.3 -10.6 48.35 -6.65Q45.4 -2.7 40.1 -0.5Q34.8 1.7 27.6 1.7ZM60.8 0V-54.3H71.8V-31H70.8Q70.8 -39.3 73 -44.85Q75.2 -50.4 79.55 -53.2Q83.9 -56 90.4 -56H91Q100.7 -56 105.7 -49.75Q110.7 -43.5 110.7 -31.1V0H96.8V-32.3Q96.8 -37.3 93.95 -40.4Q91.1 -43.5 86.1 -43.5Q81 -43.5 77.85 -40.35Q74.7 -37.2 74.7 -31.9V0ZM126.2 0V-54.3H140.1V0ZM118.6 -43.9V-54.3H140.1V-43.9ZM154.1 20V-54.3H165.1V-30.9L163.4 -31Q163.8 -39.3 166.85 -44.9Q169.9 -50.5 175 -53.25Q180.1 -56 186.4 -56Q192.2 -56 196.85 -53.9Q201.5 -51.8 204.85 -48Q208.2 -44.2 210 -39.15Q211.8 -34.1 211.8 -28.3V-26.2Q211.8 -20.3 210.05 -15.25Q208.3 -10.2 204.95 -6.35Q201.6 -2.5 196.9 -0.35Q192.2 1.8 186.4 1.8Q180.3 1.8 175.25 -0.75Q170.2 -3.3 167.1 -8.65Q164 -14 163.6 -22.5L168 -15.8V20ZM182.9 -9.9Q187.4 -9.9 190.75 -12.1Q194.1 -14.3 196 -18.25Q197.9 -22.2 197.9 -27.2Q197.9 -32.4 196 -36.2Q194.1 -40 190.75 -42.15Q187.4 -44.3 182.9 -44.3Q178.8 -44.3 175.35 -42.5Q171.9 -40.7 169.75 -37.2Q167.6 -33.7 167.6 -28.8V-24.8Q167.6 -20.1 169.8 -16.8Q172 -13.5 175.5 -11.7Q179 -9.9 182.9 -9.9ZM222 20V-54.3H233V-30.9L231.3 -31Q231.7 -39.3 234.75 -44.9Q237.8 -50.5 242.9 -53.25Q248 -56 254.3 -56Q260.1 -56 264.75 -53.9Q269.4 -51.8 272.75 -48Q276.1 -44.2 277.9 -39.15Q279.7 -34.1 279.7 -28.3V-26.2Q279.7 -20.3 277.95 -15.25Q276.2 -10.2 272.85 -6.35Q269.5 -2.5 264.8 -0.35Q260.1 1.8 254.3 1.8Q248.2 1.8 243.15 -0.75Q238.1 -3.3 235 -8.65Q231.9 -14 231.5 -22.5L235.9 -15.8V20ZM250.8 -9.9Q255.3 -9.9 258.65 -12.1Q262 -14.3 263.9 -18.25Q265.8 -22.2 265.8 -27.2Q265.8 -32.4 263.9 -36.2Q262 -40 258.65 -42.15Q255.3 -44.3 250.8 -44.3Q246.7 -44.3 243.25 -42.5Q239.8 -40.7 237.65 -37.2Q235.5 -33.7 235.5 -28.8V-24.8Q235.5 -20.1 237.7 -16.8Q239.9 -13.5 243.4 -11.7Q246.9 -9.9 250.8 -9.9ZM314.2 1.9Q307.2 1.9 301.95 -0.5Q296.7 -2.9 293.25 -6.95Q289.8 -11 288.05 -16Q286.3 -21 286.3 -26.2V-28.1Q286.3 -33.5 288.05 -38.55Q289.8 -43.6 293.25 -47.55Q296.7 -51.5 301.8 -53.85Q306.9 -56.2 313.6 -56.2Q322.4 -56.2 328.35 -52.35Q334.3 -48.5 337.3 -42.25Q340.3 -36 340.3 -28.8V-23.8H292.2V-32.3H331.6L327.3 -28.1Q327.3 -33.3 325.8 -37Q324.3 -40.7 321.25 -42.7Q318.2 -44.7 313.6 -44.7Q309 -44.7 305.8 -42.6Q302.6 -40.5 300.95 -36.55Q299.3 -32.6 299.3 -27.1Q299.3 -22 300.9 -18.05Q302.5 -14.1 305.8 -11.85Q309.1 -9.6 314.2 -9.6Q319.3 -9.6 322.5 -11.65Q325.7 -13.7 326.6 -16.7H339.4Q338.2 -11.1 334.8 -6.9Q331.4 -2.7 326.15 -0.4Q320.9 1.9 314.2 1.9ZM373.5 0.7Q366 0.7 361.15 -1.25Q356.3 -3.2 353.9 -7.85Q351.5 -12.5 351.5 -20.4L351.6 -69.6H364.6L364.5 -19.5Q364.5 -15.5 366.65 -13.35Q368.8 -11.2 372.8 -11.2H381.3V0.7ZM342.9 -44.1V-54.3H381.3V-44.1ZM410.3 1.7Q399.1 1.7 392.75 -3.05Q386.4 -7.8 386.1 -16.2H398.6Q398.9 -13.4 401.7 -11.1Q404.5 -8.8 410.5 -8.8Q415.5 -8.8 418.45 -10.6Q421.4 -12.4 421.4 -15.5Q421.4 -18.2 419.15 -19.8Q416.9 -21.4 411.5 -21.9L406.7 -22.4Q397.6 -23.4 392.7 -27.6Q387.8 -31.8 387.8 -38.8Q387.8 -44.4 390.6 -48.2Q393.4 -52 398.35 -53.95Q403.3 -55.9 409.7 -55.9Q419.7 -55.9 425.9 -51.5Q432.1 -47.1 432.4 -38.6H419.9Q419.7 -41.4 417.1 -43.4Q414.5 -45.4 409.6 -45.4Q405.2 -45.4 402.8 -43.7Q400.4 -42 400.4 -39.3Q400.4 -36.7 402.35 -35.3Q404.3 -33.9 408.7 -33.4L413.5 -32.9Q423.1 -31.9 428.55 -27.6Q434 -23.3 434 -16Q434 -10.6 431.05 -6.65Q428.1 -2.7 422.8 -0.5Q417.5 1.7 410.3 1.7Z"/><path fill="#FFB938" transform="translate(124.4 -73.5) scale(0.2100) translate(-372 -160)" d="M322 110H386A36 36 0 0 1 422 146V210Z"/></g></svg></a><span class="prelive-badge" title="Private pre-live build for internal testing. Not public.">Pre-live<span> preview</span></span>
+    <nav aria-label="Main"><ul>
+      <li><a href="#explore">Map</a></li>
+      <li><a href="#feed">Stories</a></li>
+      <li><a href="#how">How it works</a></li>
+    </ul></nav>
+    <div class="top-r">
+      <a class="by vv-credit" href="https://vitanaventures.in" target="_blank" rel="noopener" aria-label="A Vitana Ventures venture"><img class="vv-mark on-dark" src="assets/img/vitana-mark.png" alt="" width="36" height="31" decoding="async"><img class="vv-mark on-light" src="assets/img/vitana-mark-light.png" alt="" width="36" height="31" decoding="async"><span class="vv-text">A Vitana Venture</span></a>
+      <button id="theme" class="icon-btn" type="button" aria-label="Switch between light and dark">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="sun" d="M12 4V2M12 22v-2M4 12H2m20 0h-2M5.6 5.6 4.2 4.2m15.6 15.6-1.4-1.4M5.6 18.4l-1.4 1.4M19.8 4.2l-1.4 1.4M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10z"/><path class="moon" d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<main id="top">
+  <section class="hero" aria-labelledby="hero-h">
+    <div class="wrap hero-in">
+      <div class="hero-brand">
+        <h1 id="hero-h" class="lockup"><span class="visually-hidden">Snippets</span><svg class="sn-mark" viewBox="96 96 340 330" aria-hidden="true" focusable="false"><path fill="#FF5A47" fill-rule="evenodd" d="M148 136H296L400 240V324A36 36 0 0 1 364 360H214L160 408C154 413 146 409 147 401L152 360H148A36 36 0 0 1 112 324V172A36 36 0 0 1 148 136ZM171 184H253A15 15 0 0 1 268 199V199A15 15 0 0 1 253 214H171A15 15 0 0 1 156 199V199A15 15 0 0 1 171 184ZM166 238H342A10 10 0 0 1 352 248V248A10 10 0 0 1 342 258H166A10 10 0 0 1 156 248V248A10 10 0 0 1 166 238ZM166 280H296A10 10 0 0 1 306 290V290A10 10 0 0 1 296 300H166A10 10 0 0 1 156 290V290A10 10 0 0 1 166 280Z"/><path fill="#FFB938" d="M322 110H386A36 36 0 0 1 422 146V210Z"/></svg><svg class="sn-word" viewBox="0 0 446 112" aria-hidden="true" focusable="false"><g transform="translate(2 92)"><path fill="currentColor" d="M27.6 1.7Q16.4 1.7 10.05 -3.05Q3.7 -7.8 3.4 -16.2H15.9Q16.2 -13.4 19 -11.1Q21.8 -8.8 27.8 -8.8Q32.8 -8.8 35.75 -10.6Q38.7 -12.4 38.7 -15.5Q38.7 -18.2 36.45 -19.8Q34.2 -21.4 28.8 -21.9L24 -22.4Q14.9 -23.4 10 -27.6Q5.1 -31.8 5.1 -38.8Q5.1 -44.4 7.9 -48.2Q10.7 -52 15.65 -53.95Q20.6 -55.9 27 -55.9Q37 -55.9 43.2 -51.5Q49.4 -47.1 49.7 -38.6H37.2Q37 -41.4 34.4 -43.4Q31.8 -45.4 26.9 -45.4Q22.5 -45.4 20.1 -43.7Q17.7 -42 17.7 -39.3Q17.7 -36.7 19.65 -35.3Q21.6 -33.9 26 -33.4L30.8 -32.9Q40.4 -31.9 45.85 -27.6Q51.3 -23.3 51.3 -16Q51.3 -10.6 48.35 -6.65Q45.4 -2.7 40.1 -0.5Q34.8 1.7 27.6 1.7ZM60.8 0V-54.3H71.8V-31H70.8Q70.8 -39.3 73 -44.85Q75.2 -50.4 79.55 -53.2Q83.9 -56 90.4 -56H91Q100.7 -56 105.7 -49.75Q110.7 -43.5 110.7 -31.1V0H96.8V-32.3Q96.8 -37.3 93.95 -40.4Q91.1 -43.5 86.1 -43.5Q81 -43.5 77.85 -40.35Q74.7 -37.2 74.7 -31.9V0ZM126.2 0V-54.3H140.1V0ZM118.6 -43.9V-54.3H140.1V-43.9ZM154.1 20V-54.3H165.1V-30.9L163.4 -31Q163.8 -39.3 166.85 -44.9Q169.9 -50.5 175 -53.25Q180.1 -56 186.4 -56Q192.2 -56 196.85 -53.9Q201.5 -51.8 204.85 -48Q208.2 -44.2 210 -39.15Q211.8 -34.1 211.8 -28.3V-26.2Q211.8 -20.3 210.05 -15.25Q208.3 -10.2 204.95 -6.35Q201.6 -2.5 196.9 -0.35Q192.2 1.8 186.4 1.8Q180.3 1.8 175.25 -0.75Q170.2 -3.3 167.1 -8.65Q164 -14 163.6 -22.5L168 -15.8V20ZM182.9 -9.9Q187.4 -9.9 190.75 -12.1Q194.1 -14.3 196 -18.25Q197.9 -22.2 197.9 -27.2Q197.9 -32.4 196 -36.2Q194.1 -40 190.75 -42.15Q187.4 -44.3 182.9 -44.3Q178.8 -44.3 175.35 -42.5Q171.9 -40.7 169.75 -37.2Q167.6 -33.7 167.6 -28.8V-24.8Q167.6 -20.1 169.8 -16.8Q172 -13.5 175.5 -11.7Q179 -9.9 182.9 -9.9ZM222 20V-54.3H233V-30.9L231.3 -31Q231.7 -39.3 234.75 -44.9Q237.8 -50.5 242.9 -53.25Q248 -56 254.3 -56Q260.1 -56 264.75 -53.9Q269.4 -51.8 272.75 -48Q276.1 -44.2 277.9 -39.15Q279.7 -34.1 279.7 -28.3V-26.2Q279.7 -20.3 277.95 -15.25Q276.2 -10.2 272.85 -6.35Q269.5 -2.5 264.8 -0.35Q260.1 1.8 254.3 1.8Q248.2 1.8 243.15 -0.75Q238.1 -3.3 235 -8.65Q231.9 -14 231.5 -22.5L235.9 -15.8V20ZM250.8 -9.9Q255.3 -9.9 258.65 -12.1Q262 -14.3 263.9 -18.25Q265.8 -22.2 265.8 -27.2Q265.8 -32.4 263.9 -36.2Q262 -40 258.65 -42.15Q255.3 -44.3 250.8 -44.3Q246.7 -44.3 243.25 -42.5Q239.8 -40.7 237.65 -37.2Q235.5 -33.7 235.5 -28.8V-24.8Q235.5 -20.1 237.7 -16.8Q239.9 -13.5 243.4 -11.7Q246.9 -9.9 250.8 -9.9ZM314.2 1.9Q307.2 1.9 301.95 -0.5Q296.7 -2.9 293.25 -6.95Q289.8 -11 288.05 -16Q286.3 -21 286.3 -26.2V-28.1Q286.3 -33.5 288.05 -38.55Q289.8 -43.6 293.25 -47.55Q296.7 -51.5 301.8 -53.85Q306.9 -56.2 313.6 -56.2Q322.4 -56.2 328.35 -52.35Q334.3 -48.5 337.3 -42.25Q340.3 -36 340.3 -28.8V-23.8H292.2V-32.3H331.6L327.3 -28.1Q327.3 -33.3 325.8 -37Q324.3 -40.7 321.25 -42.7Q318.2 -44.7 313.6 -44.7Q309 -44.7 305.8 -42.6Q302.6 -40.5 300.95 -36.55Q299.3 -32.6 299.3 -27.1Q299.3 -22 300.9 -18.05Q302.5 -14.1 305.8 -11.85Q309.1 -9.6 314.2 -9.6Q319.3 -9.6 322.5 -11.65Q325.7 -13.7 326.6 -16.7H339.4Q338.2 -11.1 334.8 -6.9Q331.4 -2.7 326.15 -0.4Q320.9 1.9 314.2 1.9ZM373.5 0.7Q366 0.7 361.15 -1.25Q356.3 -3.2 353.9 -7.85Q351.5 -12.5 351.5 -20.4L351.6 -69.6H364.6L364.5 -19.5Q364.5 -15.5 366.65 -13.35Q368.8 -11.2 372.8 -11.2H381.3V0.7ZM342.9 -44.1V-54.3H381.3V-44.1ZM410.3 1.7Q399.1 1.7 392.75 -3.05Q386.4 -7.8 386.1 -16.2H398.6Q398.9 -13.4 401.7 -11.1Q404.5 -8.8 410.5 -8.8Q415.5 -8.8 418.45 -10.6Q421.4 -12.4 421.4 -15.5Q421.4 -18.2 419.15 -19.8Q416.9 -21.4 411.5 -21.9L406.7 -22.4Q397.6 -23.4 392.7 -27.6Q387.8 -31.8 387.8 -38.8Q387.8 -44.4 390.6 -48.2Q393.4 -52 398.35 -53.95Q403.3 -55.9 409.7 -55.9Q419.7 -55.9 425.9 -51.5Q432.1 -47.1 432.4 -38.6H419.9Q419.7 -41.4 417.1 -43.4Q414.5 -45.4 409.6 -45.4Q405.2 -45.4 402.8 -43.7Q400.4 -42 400.4 -39.3Q400.4 -36.7 402.35 -35.3Q404.3 -33.9 408.7 -33.4L413.5 -32.9Q423.1 -31.9 428.55 -27.6Q434 -23.3 434 -16Q434 -10.6 431.05 -6.65Q428.1 -2.7 422.8 -0.5Q417.5 1.7 410.3 1.7Z"/><path fill="#FFB938" transform="translate(124.4 -73.5) scale(0.2100) translate(-372 -160)" d="M322 110H386A36 36 0 0 1 422 146V210Z"/></g></svg></h1>
+        <p class="tagline">The world, in a snip.</p>
+        <p class="credit"><a class="vv-credit" href="https://vitanaventures.in" target="_blank" rel="noopener" aria-label="A Vitana Ventures venture"><img class="vv-mark on-dark" src="assets/img/vitana-mark.png" alt="" width="36" height="31" decoding="async"><img class="vv-mark on-light" src="assets/img/vitana-mark-light.png" alt="" width="36" height="31" decoding="async"><span class="vv-text">A Vitana Venture</span></a></p>
+      </div>
+      <div class="hero-copy">
+        <p class="lede">Live news for any place on Earth. Zoom from a continent to a country, a state and down to your town, and read what is happening there now: every story grouped from all the outlets covering it, with links to the originals.</p>
+        <form id="search" class="search" role="search">
+          <label for="q" class="visually-hidden">Search a topic</label>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="q" name="q" type="search" placeholder="Search a place or topic: Kerala, climate, football…" autocomplete="off" maxlength="80">
+          <button type="submit" class="btn">Search</button>
+          <ul id="qresults" class="q-results" role="listbox" aria-label="Suggestions" hidden></ul>
+        </form>
+        <div class="topics" id="topics" aria-label="Popular topics">
+          <button type="button" class="chip" data-q="climate">Climate</button><button type="button" class="chip" data-q="election">Elections</button><button type="button" class="chip" data-q="economy">Economy</button><button type="button" class="chip" data-q="sport">Sports</button><button type="button" class="chip" data-q="technology">Technology</button><button type="button" class="chip" data-q="health">Health</button><button type="button" class="chip" data-q="space">Space</button><button type="button" class="chip" data-q="science">Science</button>
+        </div>
+        <ul class="stats" id="stats" aria-label="Today at a glance" hidden></ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="explore" class="explore" aria-label="News map">
+    <div class="wrap">
+      <div class="map-card">
+        <div class="m-head">
+          <button id="btn-up" class="icon-btn" type="button" aria-label="Back up one level" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+          <nav id="crumbs" class="crumbs" aria-label="Where you are"><ol></ol></nav>
+          <div class="m-search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <label class="visually-hidden" for="pq">Find a country, state or town</label>
+            <input id="pq" type="text" role="combobox" aria-expanded="false" aria-controls="presults" aria-autocomplete="list" autocomplete="off" spellcheck="false" maxlength="60" placeholder="Find a country, state or town…">
+            <ul id="presults" class="m-results" role="listbox" aria-label="Matching places" hidden></ul>
+          </div>
+          <div class="seg dark" id="period" role="group" aria-label="Time window">
+            <button type="button" data-p="live" aria-pressed="false">Live</button><button type="button" data-p="day" aria-pressed="true">24 h</button>
+          </div>
+          <button id="listbtn" class="listbtn" type="button" aria-expanded="true" aria-controls="panel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg><span>Places</span></button>
+        </div>
+        <div id="m-body" class="m-body" data-panel="open">
+          <div id="map" class="map" data-level="world" aria-label="News map. Drag to pan, scroll or pinch to zoom, click a place to open its news.">
+            <canvas id="cv-base" aria-hidden="true"></canvas>
+            <canvas id="cv-top" aria-hidden="true"></canvas>
+            <div id="tip" class="tip" hidden></div>
+            <div class="map-tools">
+              <button id="zin" class="icon-btn" type="button" aria-label="Zoom in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+              <button id="zout" class="icon-btn" type="button" aria-label="Zoom out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+              <button id="zhome" class="icon-btn" type="button" aria-label="Back to the whole world"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c3 3 3 13 0 16M12 4c-3 3-3 13 0 16"/></svg></button>
+            </div>
+            <div class="heat" aria-label="Colour key: how much news a place has"><span>Quiet</span><i id="heat-bar"></i><span>Hot</span><em>none = dark</em></div>
+            <div id="hint" class="hint" hidden role="note"><b>How to explore</b><span>Click any country to open it &middot; scroll or pinch to zoom &middot; or search a place above.</span><button type="button" aria-label="Dismiss tip">Got it</button></div>
+            <div id="peek" class="peek" hidden></div>
+            <div id="legend" class="legend" aria-label="Continents"></div>
+            <div id="mload" class="mload">Loading the map…</div>
+          </div>
+          <aside id="panel" class="panel" aria-label="Places you can pick">
+            <header class="phead"><h3 id="ptitle">Explore the world</h3><span id="pcount"></span></header>
+            <label class="pfilter"><span class="visually-hidden">Filter this list</span><input id="pfilter" type="search" placeholder="Filter this list…" autocomplete="off" maxlength="40"></label>
+            <div id="plist" class="plist"></div>
+          </aside>
+        </div>
+        <p class="m-jump"><span>Showing news for <b id="jump-place">the world</b></span><a href="#feed">Jump to stories <span aria-hidden="true">&darr;</span></a></p>
+        <p class="map-note"><b>Boundaries:</b> India's external boundaries follow the Survey of India political map, simplified and not certified. Other borders are simplified and imply no view on any dispute. Map data: Natural Earth (public domain); towns and cities: <a href="geo/ATTRIBUTION.md">GeoNames</a> (CC BY 4.0).</p>
+        <p id="live" class="visually-hidden" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="feed" class="feed-section" aria-labelledby="feed-title">
+    <div class="wrap">
+      <div class="feed-head">
+        <div class="feed-top"><p class="eyebrow" id="feed-eyebrow">Stories</p><time id="updated" class="updated"></time></div>
+        <div class="feed-title-row">
+          <h2 id="feed-title" tabindex="-1">World</h2>
+          <div class="feed-actions">
+            <div class="seg" id="period2" role="group" aria-label="Time window"><button type="button" data-p="live" aria-pressed="false">Live</button><button type="button" data-p="day" aria-pressed="true">Last 24 h</button></div>
+            <button id="share-place" class="btn ghost sm" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v14"/></svg><span>Share this view</span></button>
+          </div>
+        </div>
+        <p id="topic-pill" class="topic-pill" hidden>Topic: <b id="topic-name"></b> <button id="clear-topic" type="button" aria-label="Clear topic">×</button></p>
+        <div id="cats" class="cats" aria-label="Filter by category"></div>
+      </div>
+      <section id="forecast" class="forecast" aria-label="Weather forecast" hidden></section>
+      <div id="feed-status" class="feed-status" role="status" aria-live="polite"></div>
+      <ol id="feed-list" class="feed-list"></ol>
+      <div class="more-row"><button id="more" class="btn ghost" type="button" hidden>Show more stories</button></div>
+      <p class="gdelt">Contains data from <a href="https://www.gdeltproject.org/">The GDELT Project, https://www.gdeltproject.org/</a>. Headlines and links belong to their publishers. Snippets is not affiliated with GDELT or the outlets.</p>
+    </div>
+  </section>
+
+  <section id="how" class="how wrap" aria-labelledby="how-h">
+    <h2 id="how-h">Built to be quick, fair and traceable.</h2>
+    <ol class="how-grid">
+      <li><b>Every source, linked.</b><p>Each story is grouped from all the outlets covering it. Open one to see every outlet, its time and a link to the original article.</p></li>
+      <li><b>Any place, down to your town.</b><p>Drill from the world to a continent, a country, a state and a town. Each level shows the stories reported from and about that place.</p></li>
+      <li><b>Live, not curated.</b><p>Coverage comes from a global news index and refreshes through the day. Nothing is hand-picked or ranked by advertisers.</p></li>
+      <li><b>Headlines stay the publisher's.</b><p>Snippets never rewrites or copies articles. Reports that are allegations are labelled as reported, not established.</p></li>
+    </ol>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div><a class="brand big" href="#top" aria-label="Snippets"><svg class="sn-mark" viewBox="96 96 340 330" aria-hidden="true" focusable="false"><path fill="#FF5A47" fill-rule="evenodd" d="M148 136H296L400 240V324A36 36 0 0 1 364 360H214L160 408C154 413 146 409 147 401L152 360H148A36 36 0 0 1 112 324V172A36 36 0 0 1 148 136ZM171 184H253A15 15 0 0 1 268 199V199A15 15 0 0 1 253 214H171A15 15 0 0 1 156 199V199A15 15 0 0 1 171 184ZM166 238H342A10 10 0 0 1 352 248V248A10 10 0 0 1 342 258H166A10 10 0 0 1 156 248V248A10 10 0 0 1 166 238ZM166 280H296A10 10 0 0 1 306 290V290A10 10 0 0 1 296 300H166A10 10 0 0 1 156 290V290A10 10 0 0 1 166 280Z"/><path fill="#FFB938" d="M322 110H386A36 36 0 0 1 422 146V210Z"/></svg><svg class="sn-word" viewBox="0 0 446 112" aria-hidden="true" focusable="false"><g transform="translate(2 92)"><path fill="currentColor" d="M27.6 1.7Q16.4 1.7 10.05 -3.05Q3.7 -7.8 3.4 -16.2H15.9Q16.2 -13.4 19 -11.1Q21.8 -8.8 27.8 -8.8Q32.8 -8.8 35.75 -10.6Q38.7 -12.4 38.7 -15.5Q38.7 -18.2 36.45 -19.8Q34.2 -21.4 28.8 -21.9L24 -22.4Q14.9 -23.4 10 -27.6Q5.1 -31.8 5.1 -38.8Q5.1 -44.4 7.9 -48.2Q10.7 -52 15.65 -53.95Q20.6 -55.9 27 -55.9Q37 -55.9 43.2 -51.5Q49.4 -47.1 49.7 -38.6H37.2Q37 -41.4 34.4 -43.4Q31.8 -45.4 26.9 -45.4Q22.5 -45.4 20.1 -43.7Q17.7 -42 17.7 -39.3Q17.7 -36.7 19.65 -35.3Q21.6 -33.9 26 -33.4L30.8 -32.9Q40.4 -31.9 45.85 -27.6Q51.3 -23.3 51.3 -16Q51.3 -10.6 48.35 -6.65Q45.4 -2.7 40.1 -0.5Q34.8 1.7 27.6 1.7ZM60.8 0V-54.3H71.8V-31H70.8Q70.8 -39.3 73 -44.85Q75.2 -50.4 79.55 -53.2Q83.9 -56 90.4 -56H91Q100.7 -56 105.7 -49.75Q110.7 -43.5 110.7 -31.1V0H96.8V-32.3Q96.8 -37.3 93.95 -40.4Q91.1 -43.5 86.1 -43.5Q81 -43.5 77.85 -40.35Q74.7 -37.2 74.7 -31.9V0ZM126.2 0V-54.3H140.1V0ZM118.6 -43.9V-54.3H140.1V-43.9ZM154.1 20V-54.3H165.1V-30.9L163.4 -31Q163.8 -39.3 166.85 -44.9Q169.9 -50.5 175 -53.25Q180.1 -56 186.4 -56Q192.2 -56 196.85 -53.9Q201.5 -51.8 204.85 -48Q208.2 -44.2 210 -39.15Q211.8 -34.1 211.8 -28.3V-26.2Q211.8 -20.3 210.05 -15.25Q208.3 -10.2 204.95 -6.35Q201.6 -2.5 196.9 -0.35Q192.2 1.8 186.4 1.8Q180.3 1.8 175.25 -0.75Q170.2 -3.3 167.1 -8.65Q164 -14 163.6 -22.5L168 -15.8V20ZM182.9 -9.9Q187.4 -9.9 190.75 -12.1Q194.1 -14.3 196 -18.25Q197.9 -22.2 197.9 -27.2Q197.9 -32.4 196 -36.2Q194.1 -40 190.75 -42.15Q187.4 -44.3 182.9 -44.3Q178.8 -44.3 175.35 -42.5Q171.9 -40.7 169.75 -37.2Q167.6 -33.7 167.6 -28.8V-24.8Q167.6 -20.1 169.8 -16.8Q172 -13.5 175.5 -11.7Q179 -9.9 182.9 -9.9ZM222 20V-54.3H233V-30.9L231.3 -31Q231.7 -39.3 234.75 -44.9Q237.8 -50.5 242.9 -53.25Q248 -56 254.3 -56Q260.1 -56 264.75 -53.9Q269.4 -51.8 272.75 -48Q276.1 -44.2 277.9 -39.15Q279.7 -34.1 279.7 -28.3V-26.2Q279.7 -20.3 277.95 -15.25Q276.2 -10.2 272.85 -6.35Q269.5 -2.5 264.8 -0.35Q260.1 1.8 254.3 1.8Q248.2 1.8 243.15 -0.75Q238.1 -3.3 235 -8.65Q231.9 -14 231.5 -22.5L235.9 -15.8V20ZM250.8 -9.9Q255.3 -9.9 258.65 -12.1Q262 -14.3 263.9 -18.25Q265.8 -22.2 265.8 -27.2Q265.8 -32.4 263.9 -36.2Q262 -40 258.65 -42.15Q255.3 -44.3 250.8 -44.3Q246.7 -44.3 243.25 -42.5Q239.8 -40.7 237.65 -37.2Q235.5 -33.7 235.5 -28.8V-24.8Q235.5 -20.1 237.7 -16.8Q239.9 -13.5 243.4 -11.7Q246.9 -9.9 250.8 -9.9ZM314.2 1.9Q307.2 1.9 301.95 -0.5Q296.7 -2.9 293.25 -6.95Q289.8 -11 288.05 -16Q286.3 -21 286.3 -26.2V-28.1Q286.3 -33.5 288.05 -38.55Q289.8 -43.6 293.25 -47.55Q296.7 -51.5 301.8 -53.85Q306.9 -56.2 313.6 -56.2Q322.4 -56.2 328.35 -52.35Q334.3 -48.5 337.3 -42.25Q340.3 -36 340.3 -28.8V-23.8H292.2V-32.3H331.6L327.3 -28.1Q327.3 -33.3 325.8 -37Q324.3 -40.7 321.25 -42.7Q318.2 -44.7 313.6 -44.7Q309 -44.7 305.8 -42.6Q302.6 -40.5 300.95 -36.55Q299.3 -32.6 299.3 -27.1Q299.3 -22 300.9 -18.05Q302.5 -14.1 305.8 -11.85Q309.1 -9.6 314.2 -9.6Q319.3 -9.6 322.5 -11.65Q325.7 -13.7 326.6 -16.7H339.4Q338.2 -11.1 334.8 -6.9Q331.4 -2.7 326.15 -0.4Q320.9 1.9 314.2 1.9ZM373.5 0.7Q366 0.7 361.15 -1.25Q356.3 -3.2 353.9 -7.85Q351.5 -12.5 351.5 -20.4L351.6 -69.6H364.6L364.5 -19.5Q364.5 -15.5 366.65 -13.35Q368.8 -11.2 372.8 -11.2H381.3V0.7ZM342.9 -44.1V-54.3H381.3V-44.1ZM410.3 1.7Q399.1 1.7 392.75 -3.05Q386.4 -7.8 386.1 -16.2H398.6Q398.9 -13.4 401.7 -11.1Q404.5 -8.8 410.5 -8.8Q415.5 -8.8 418.45 -10.6Q421.4 -12.4 421.4 -15.5Q421.4 -18.2 419.15 -19.8Q416.9 -21.4 411.5 -21.9L406.7 -22.4Q397.6 -23.4 392.7 -27.6Q387.8 -31.8 387.8 -38.8Q387.8 -44.4 390.6 -48.2Q393.4 -52 398.35 -53.95Q403.3 -55.9 409.7 -55.9Q419.7 -55.9 425.9 -51.5Q432.1 -47.1 432.4 -38.6H419.9Q419.7 -41.4 417.1 -43.4Q414.5 -45.4 409.6 -45.4Q405.2 -45.4 402.8 -43.7Q400.4 -42 400.4 -39.3Q400.4 -36.7 402.35 -35.3Q404.3 -33.9 408.7 -33.4L413.5 -32.9Q423.1 -31.9 428.55 -27.6Q434 -23.3 434 -16Q434 -10.6 431.05 -6.65Q428.1 -2.7 422.8 -0.5Q417.5 1.7 410.3 1.7Z"/><path fill="#FFB938" transform="translate(124.4 -73.5) scale(0.2100) translate(-372 -160)" d="M322 110H386A36 36 0 0 1 422 146V210Z"/></g></svg></a><p class="tagline">The world, in a snip.</p>
+      <p class="credit"><a class="vv-credit vv-foot" href="https://vitanaventures.in" target="_blank" rel="noopener" aria-label="A Vitana Ventures venture"><img class="on-dark" src="assets/img/vitana-lockup.png" alt="Vitana Ventures" width="110" height="107" decoding="async" loading="lazy"><img class="on-light" src="assets/img/vitana-lockup-light.png" alt="Vitana Ventures" width="110" height="107" decoding="async" loading="lazy"></a></p></div>
+    <div><h2>Explore</h2><ul><li><a href="#explore">News map</a></li><li><a href="#feed">Latest stories</a></li><li><a href="#how">How it works</a></li></ul></div>
+    <div><h2>Data</h2><ul><li><a href="https://www.gdeltproject.org/">GDELT Project</a></li><li><a href="https://www.naturalearthdata.com/">Natural Earth</a></li><li><a href="https://www.geonames.org/">GeoNames</a></li></ul></div>
+  </div>
+</footer>
+
+<dialog id="story" class="story" aria-labelledby="st-h">
+  <div class="st-in">
+    <button id="st-close" class="icon-btn st-x" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <p class="st-meta" id="st-meta"></p>
+    <h2 id="st-h" class="st-h"></h2>
+    <p id="st-note" class="st-note" hidden></p>
+    <div class="st-bar">
+      <h3 id="st-count">Sources</h3>
+      <label class="st-find"><span class="visually-hidden">Filter sources</span><input id="st-filter" type="search" placeholder="Filter outlets…" autocomplete="off" maxlength="40"></label>
+    </div>
+    <ol id="st-sources" class="st-sources"></ol>
+    <div class="st-share" id="st-share"></div>
+    <p class="st-foot">Links open each publisher's own page. Headlines and articles belong to their publishers; Snippets is not affiliated with them.</p>
+  </div>
+</dialog>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
