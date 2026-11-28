@@ -1,3 +1,4 @@
+# (redeploy: first run lost a race between artifact upload and deploy)
 # Builds the GDELT headline index and publishes it to GitHub Pages as an ARTIFACT (shards are never committed to git).
 # Only the built-in GITHUB_TOKEN is used. No secrets.
 name: index
